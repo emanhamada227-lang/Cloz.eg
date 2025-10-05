@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CLOZ – Black Hoodie</title>
+<style>
+  :root{
+    --accent:#111;
+    --muted:#777;
+    --bg:#fff;
+    --maxw:1100px;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    direction: rtl;
+  }
+  body{margin:0;background:var(--bg);color:#111;display:flex;justify-content:center;padding:24px;}
+  .container{max-width:var(--maxw);width:100%;box-shadow:0 6px 30px rgba(0,0,0,0.06);border-radius:8px;overflow:hidden;background:#fff;display:grid;grid-template-columns:1fr 420px;gap:24px;}
+  @media(max-width:900px){ .container{grid-template-columns:1fr; padding-bottom:20px;} .right{order:2} .left{order:1} }
+  .left{padding:18px;}
+  .main-img{width:100%;height:560px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;position:relative;}
+  .main-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumbs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .thumbs button{border:1px solid #eee;background:#fff;padding:0;cursor:pointer;border-radius:6px;overflow:hidden;width:72px;height:72px;}
+  .thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+  .right{padding:18px;border-left:1px solid #fbfbfb;}
+  h1{margin:0 0 8px 0;font-size:22px;}
+  .price{font-size:20px;color:var(--accent);margin:8px 0;}
+  .old-price{font-size:14px;color:var(--muted);text-decoration:line-through;margin-right:8px;}
+  .stock{font-size:13px;color:green;margin-bottom:8px;}
+  .meta{color:var(--muted);font-size:14px;margin-bottom:14px;}
+  .option-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .sizes button{padding:10px 14px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer;}
+  .sizes button.active{background:#111;color:#fff;border-color:#111;}
+  .qty{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .qty button{width:36px;height:36px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer;}
+  .addcart{display:flex;gap:8px;}
+  .addcart button.primary{flex:1;padding:14px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;}
+  .addcart button.ghost{padding:14px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;}
+  .accordion{margin-top:18px;border-top:1px dashed #eee;padding-top:12px;color:var(--muted);font-size:14px;}
+  footer{padding:18px;border-top:1px solid #f3f3f3;background:#fafafa;text-align:center;font-size:13px;color:var(--muted);}
+  .socials{display:flex;gap:8px;justify-content:center;margin-top:8px;}
+  .badge{display:inline-block;padding:6px 10px;border-radius:20px;border:1px solid #eee;font-size:13px;background:#fff;}
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="product-title">
+    <div class="left">
+      <div class="main-img" id="mainImg">
+        <img src="https://via.placeholder.com/1200x1200?text=Product+Image+1" alt="صورة المنتج الرئيسية" id="hero">
+      </div>
+      <div class="thumbs" id="thumbs">
+        <button data-src="https://via.placeholder.com/1200x1200?text=Product+Image+1"><img src="https://via.placeholder.com/200x200?text=1" alt=""></button>
+        <button data-src="https://via.placeholder.com/1200x1200?text=Product+Image+2"><img src="https://via.placeholder.com/200x200?text=2" alt=""></button>
+        <button data-src="https://via.placeholder.com/1200x1200?text=Product+Image+3"><img src="https://via.placeholder.com/200x200?text=3" alt=""></button>
+        <button data-src="https://via.placeholder.com/1200x1200?text=Product+Image+4"><img src="https://via.placeholder.com/200x200?text=4" alt=""></button>
+      </div>
+    </div>
+
+    <aside class="right" aria-label="تفاصيل المنتج">
+      <div class="badge">FREE SHIPPING over 1500 EGP</div>
+      <h1 id="product-title">Oversize Hoodie - Black</h1>
+      <div class="price"><span class="old-price">LE 1,100.00</span><span>LE 850.00</span></div>
+      <div class="stock">4 left</div>
+      <div class="meta">Fabric: Milton Premium Cotton • Brand: CLOZ • Gender: Unisex</div>
+
+      <div class="option-row sizes" role="radiogroup" aria-label="اختر المقاس">
+        <button data-size="S">S</button>
+        <button data-size="M">M</button>
+        <button data-size="L">L</button>
+        <button data-size="XL">XL</button>
+        <button data-size="2XL">2XL</button>
+      </div>
+
+      <div class="qty">
+        <label style="font-size:14px;color:var(--muted)">الكمية</label>
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <button id="dec">−</button>
+          <div id="q" style="min-width:28px;text-align:center">1</div>
+          <button id="inc">+</button>
+        </div>
+      </div>
+
+      <div class="addcart">
+        <button class="primary" id="addCart">Add to cart</button>
+        <button class="ghost" id="buyNow">Buy now</button>
+      </div>
+
+      <div class="accordion">
+        <strong>Product details</strong>
+        <p>هودي أوفر سايز مريح بخامة ملتون قطني إسفنجي ناعم ويدفي. كابيشو بطبقتين + جيب أمامي واسع.</p>
+        <p style="margin-top:8px"><strong>Shipping & returns:</strong> نوفر شحن سريع وسياسة إرجاع واضحة من CLOZ.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    CLOZ • Follow us:
+    <div class="socials">
+      <a href="#" aria-label="Facebook">Facebook</a> · <a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="TikTok">TikTok</a>
+    </div>
+  </footer>
+
+<script>
+  document.querySelectorAll('#thumbs button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const src = b.getAttribute('data-src');
+      document.getElementById('hero').src = src;
+    });
+  });
+
+  document.querySelectorAll('.sizes button').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      document.querySelectorAll('.sizes button').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  const qEl = document.getElementById('q');
+  document.getElementById('inc').addEventListener('click', ()=> qEl.textContent = (+qEl.textContent+1));
+  document.getElementById('dec').addEventListener('click', ()=> { if(+qEl.textContent>1) qEl.textContent = (+qEl.textContent-1); });
+
+  document.getElementById('addCart').addEventListener('click', ()=>{
+    const size = document.querySelector('.sizes button.active')?.dataset?.size || 'M';
+    const qty = qEl.textContent;
+    alert(`تمت الإضافة للسلة: CLOZ Hoodie — ${size} — qty ${qty}`);
+  });
+
+  document.getElementById('buyNow').addEventListener('click', ()=> {
+    alert('Buy now pressed — النسخة الفعلية بتربط مع بوابة دفع CLOZ.');
+  });
+</script>
+</body>
+</html>
